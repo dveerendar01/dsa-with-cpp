@@ -16,3 +16,6 @@ int lower_bound(vector<int>& arr, int n, int target) { // for C++ we write, Lb =
     }
     return ans;
 }
+
+// TC: O(log n), where 'n' is the size of nums. Each iteration halves the search space (low to high).
+// SC: O(1), since only a constant number of integer variables (n, low, high, ans, mid) are used regardless of input size.
