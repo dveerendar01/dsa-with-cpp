@@ -4,7 +4,7 @@ Data Structures and Algorithms practice in C++ while learning from Striver's DSA
 
 ## Progress
 
-- Problems Solved : 156
+- Problems Solved : 158
 
 ## Topics Covered
 
@@ -18,7 +18,7 @@ Data Structures and Algorithms practice in C++ while learning from Striver's DSA
 - Pattern Problems |28|
 - Hashing |4|
 - Sorting |7|
-- Binary Search|2|
+- Binary Search|4|
 
 ## Technologies Used
 - C++
