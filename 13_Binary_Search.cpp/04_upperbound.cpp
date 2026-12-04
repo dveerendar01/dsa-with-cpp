@@ -1,7 +1,7 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-// Upper Bound = smallest index such that arr[index] > target.
+// UpperBound = smallest index such that arr[index] > target.
 
 int upper_bound(vector<int>& nums, int target) { // for C++ STL we write, Ub = upper_bound(arr.begin(), arr.end(), n) - arr.begin();
     int n = nums.size();
