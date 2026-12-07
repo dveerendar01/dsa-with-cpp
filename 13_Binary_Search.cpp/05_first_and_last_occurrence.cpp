@@ -74,3 +74,6 @@ pair<int, int> firstAndLastOccurrence(vector<int>& arr, int n, int k) {
     }
     return {lb, upperbound(arr, n, k) - 1}; // Return the first and last occurrence indices
 }
+
+// TC: 2*O(log n)
+// SC: O(1)
