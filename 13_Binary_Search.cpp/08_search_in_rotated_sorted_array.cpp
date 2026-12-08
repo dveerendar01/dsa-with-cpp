@@ -27,3 +27,6 @@ int search(vector<int>& nums, int n, int trgt) {
     }
     return -1;
 }
+
+// TC: O(log n) + O(log n) = O(2 log n) = O(log n), because constants are ignored in Big O notation
+// SC: O(1)
