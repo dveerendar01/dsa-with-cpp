@@ -1,10 +1,10 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-int search(vector<int>& nums, int n, int trgt) {
+int search(vector<int>& nums, int n, int trgt) { // Identify sorted halfs
     int low = 0;
     int high = n-1;
-    while(low <= high) {
+    while(low <= high) {  // Elimination is the key to binary search
         int mid = low + (high - low) / 2;
         if(nums[mid] == trgt) return mid;
 
