@@ -49,3 +49,6 @@ int count(vector<int>& arr, int trgt) {
     if(ans.first == -1) return 0;
     return ans.second - ans.first + 1;
 }
+
+// TC: O(log n) + O(log n) = O(log n)
+// SC: O(1)
