@@ -28,3 +28,7 @@ int searchInRotatedSortedArray(vector<int>& arr, int n, int target) {
     }
     return false;
 }
+
+// Average TC: O(log n), Binary search eliminates half the search space.
+// Worst-case TC: O(n), Duplicates can force us to shrink the boundaries one by one.
+// Space TC: O(1), Only a few variables are used.
