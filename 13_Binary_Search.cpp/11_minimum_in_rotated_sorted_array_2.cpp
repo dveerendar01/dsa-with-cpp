@@ -6,6 +6,7 @@ int findMin(vector<int>& nums) {
     int ans = INT_MAX;
     while(left <= right) {
         int mid = left + (right - left) / 2;
+        
         if(nums[left] <= nums[right]) {
             ans = min(ans, nums[left]);
             break;
@@ -21,3 +22,6 @@ int findMin(vector<int>& nums) {
     }
     return ans;
 }
+
+// TC: O(log n), Each iteration halves the search interval
+// SC: O(1), Constant space used for variables
