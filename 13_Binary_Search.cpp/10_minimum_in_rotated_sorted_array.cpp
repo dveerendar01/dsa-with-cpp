@@ -18,3 +18,6 @@ int findMin(vector<int>& nums) {
     }
     return ans;
 }
+
+// TC: O(log n), Each iteration halves the search interval
+// SC: O(1), Constant space used for variables
