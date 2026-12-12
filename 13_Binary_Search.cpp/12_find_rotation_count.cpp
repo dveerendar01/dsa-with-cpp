@@ -33,3 +33,6 @@ int findRotationCount(vector<int>& arr) {
     }
     return index;
 }
+
+// TC: O(log N) — Binary Search eliminates approximately half of the search space in each iteration.
+// SC: O(1) — Uses only a constant number of extra variables (low, high, mid, ans, index).
