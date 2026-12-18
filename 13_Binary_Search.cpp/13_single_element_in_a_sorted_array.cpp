@@ -27,3 +27,6 @@ int singleNonDuplicate(vector<int>& arr) {
     }
     return -1; // This line should never be reached if input is valid
 }
+
+// Time Complexity: O(log n)
+// Space Complexity: O(1)
