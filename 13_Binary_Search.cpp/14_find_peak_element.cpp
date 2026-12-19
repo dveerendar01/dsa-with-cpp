@@ -24,3 +24,6 @@ int findPeakElement(vector<int>& arr) {
     }
     return -1; // This line should never be reached if input is valid
 }
+
+// TC: O(log n)
+// SC: O(1)
