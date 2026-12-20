@@ -26,3 +26,8 @@ int findNthRoot(int n, int m) {
     }
     return -1;
 }
+
+/* TC: O(n log m). Binary search takes O(log m) iterations,
+and each call to func loops up to n times (with early exit on overflow). */
+
+// SC: O(1). Only constant scalar variables are allocated.
