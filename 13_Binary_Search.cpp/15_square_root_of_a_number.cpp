@@ -15,3 +15,6 @@ int floorSqrt(int n) {
     }
     return high;
 }
+
+// Time Complexity: O(log n). Each iteration halves the search space [1, n].
+// Space Complexity: O(1). Uses only a fixed number of scalar variables (low, high, mid, ans).
