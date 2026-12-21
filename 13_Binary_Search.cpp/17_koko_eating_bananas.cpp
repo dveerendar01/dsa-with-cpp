@@ -30,3 +30,8 @@ public:
         return ans;
     }
 };
+
+/* Time Complexity: O(n log M), where n is piles.size() and M is max(piles).
+The binary search runs O(log M) iterations and each check scans all n piles. */
+
+// Space Complexity: $O(1)$ extra space
