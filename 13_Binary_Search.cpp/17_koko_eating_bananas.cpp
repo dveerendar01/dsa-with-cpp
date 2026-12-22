@@ -1,37 +1,83 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-class Solution {
-private:
-    bool canFinish(const vector<int>& piles, int h, int speed) {
-        long long totalHours = 0; // long long prevents 32-bit overflow
-        for (int p : piles) {
-            totalHours += (p + speed - 1LL) / speed;
-            if (totalHours > h) return false; // early exit optimization
-        }
-        return totalHours <= h;
+int findMax(vector<int>& arr) {
+    int n = arr.size();
+    int maxi = INT_MIN;
+    for(int i=0; i<n; i++) {
+        maxi = max(maxi, arr[i]);
+    }
+    return maxi;
+}
+
+long long calculateTotalHours(vector<int>& arr, int hourly) {
+    int n = arr.size();
+    long long totalH = 0;
+    for(int i=0; i<n; i++) {
+        totalH += ceil((double)arr[i] / (double)hourly);  // (OR) totalH += (arr[i] + (long long)hourly - 1) / hourly;
+    }
+    return totalH;
+}
+
+int minRateToEatBananas(vector<int>& arr, int h) {
+    int n = arr.size();
+    if(n == 0 || h < n) {
+        return -1;
     }
 
-public:
-    int minEatingSpeed(vector<int>& piles, int h) {
-        int low = 1;
-        int high = *max_element(piles.begin(), piles.end());
-        int ans = high;
-
-        while (low <= high) {
-            int mid = low + (high - low) / 2;
-            if (canFinish(piles, h, mid)) {
-                ans = mid;
-                high = mid - 1;
-            } else {
-                low = mid + 1;
-            }
+    int low = 1, high = findMax(arr);
+    while(low <= high) {
+        int mid = low + (high - low) / 2;
+        long long totalH = calculateTotalHours(arr, mid);
+        if(totalH <= h) {
+            high = mid - 1;
+        } else {
+            low = mid + 1;
         }
-        return ans;
     }
-};
+    return low;
+}
 
-/* Time Complexity: O(n log M), where n is piles.size() and M is max(piles).
-The binary search runs O(log M) iterations and each check scans all n piles. */
+int main() {
+    int n;
+    cout << "Enter array size: ";
+    cin >> n;
 
-// Space Complexity: $O(1)$ extra space
+    if(n <= 0) {
+        cout << "Invalid array size!" << endl;
+        return 0;
+    }
+
+    vector<int> arr(n);
+    cout << "Enter banana piles: ";
+    for(int i=0; i<n; i++) {
+        cin >> arr[i];
+
+        if(arr[i] <= 0 ) {
+            cout << "Invalid pile size!" << endl;
+            return 0;
+        }
+    }
+
+    int h;
+    cout << "Enter available hours: ";
+    cin >> h;
+
+    if(h <= 0) {
+        cout << "Invalid hours!" << endl;
+        return 0;
+    }
+
+    int ans = minRateToEatBananas(arr, h);
+
+    if(ans == -1) {
+        cout << "Not possible to finish eating bananas." << endl;
+    }
+    else {
+        cout << "Minimum eating speed: " << ans << endl;
+    }
+    return 0;
+}
+
+// TC: O(N*log M)
+// SC: O(1)
