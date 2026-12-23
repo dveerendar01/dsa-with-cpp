@@ -36,3 +36,6 @@ int roseGarden(vector<int>& arr, int m, int k) {
     }
     return low;
 }
+
+// TC: O(n*log(maxi - mini+1))
+// SC: O(1)
