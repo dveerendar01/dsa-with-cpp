@@ -10,9 +10,9 @@ bool possible(vector<int>& arr, int day, int m, int k) {
             noOfB += (cnt/k);
             cnt = 0;
         }
-        noOfB += (cnt/k);
-        return noOfB >= m;
     }
+    noOfB += (cnt/k);
+    return noOfB >= m;
 }
 
 int roseGarden(vector<int>& arr, int m, int k) {
