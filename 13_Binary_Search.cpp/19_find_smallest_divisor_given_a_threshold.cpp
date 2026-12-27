@@ -66,3 +66,6 @@ int main() {
     }
     return 0;
 }
+
+// TC: O(log(max) * N)
+// SC: O(1)
